@@ -109,10 +109,51 @@ export async function runHistoricalWorkerOnce(deps: HistoricalWorkerDependencies
     const count = await deps.finish({ tarefa: task.id, execucao: task.execucao_id })
     return { status: 'completed' as const, taskId: task.id, inserted: count }
   } catch (error) {
+    logHistoricalWorkerFailure(stage, error)
     try { await deps.fail(identity.id, identity.execucao_id, stage) }
     catch (failure) {
       throw new AggregateError([error, failure], `BANCA_DNA_WORKER_FAILURE_REPORT_FAILED:${stage}`)
     }
     throw new Error(`BANCA_DNA_WORKER_FAILED:${stage}`, { cause: error })
   }
+}
+
+function logHistoricalWorkerFailure(stage: string, error: unknown) {
+  const cause = error instanceof Error && 'cause' in error ? error.cause : error
+  const name = cause instanceof Error ? cause.name : 'UnknownError'
+  const allowedCodes = new Set([
+    'BANCA_DNA_INVALID_MODEL_JSON',
+    'BANCA_DNA_UNVERIFIABLE_EVIDENCE',
+    'BANCA_DNA_UNVERIFIABLE_TRANSCRIPTION',
+    'BANCA_DNA_WRONG_DOCUMENT_TYPE',
+  ])
+  const code = cause instanceof Error && allowedCodes.has(cause.message)
+    ? cause.message
+    : cause instanceof Error && cause.message === 'GROQ_API_KEY não configurada.'
+      ? 'GROQ_API_KEY_MISSING'
+      : undefined
+  const details = cause && typeof cause === 'object' && 'details' in cause
+    ? (cause as { details?: unknown }).details
+    : undefined
+  const metadata = details && typeof details === 'object'
+    ? details as { model?: unknown; httpStatus?: unknown; retryable?: unknown }
+    : undefined
+  const model = typeof metadata?.model === 'string' && /^[a-zA-Z0-9._/-]{1,100}$/.test(metadata.model)
+    ? metadata.model
+    : undefined
+  const httpStatus = typeof metadata?.httpStatus === 'number'
+    && Number.isInteger(metadata.httpStatus) && metadata.httpStatus >= 100 && metadata.httpStatus <= 599
+    ? metadata.httpStatus
+    : undefined
+  const retryable = typeof metadata?.retryable === 'boolean' ? metadata.retryable : undefined
+
+  console.error(JSON.stringify({
+    event: 'BANCA_DNA_WORKER_FAILURE_DIAGNOSTIC',
+    stage,
+    error_name: name.slice(0, 80),
+    ...(code ? { error_code: code } : {}),
+    ...(model ? { model } : {}),
+    ...(httpStatus ? { http_status: httpStatus } : {}),
+    ...(retryable !== undefined ? { retryable } : {}),
+  }))
 }
