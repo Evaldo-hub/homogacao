@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import test from 'node:test'
 import { GeminiGenerationError } from '@/lib/ai/gemini'
+import { GroqGenerationError } from '@/lib/ai/groq'
 import { runHistoricalWorkerOnce, type HistoricalWorkerDependencies } from './historical-worker'
 
 const id = '11111111-1111-4111-8111-111111111111'
@@ -209,4 +210,37 @@ test('sem fallback erros nao sao mascarados e falha de lease impede chamada ao s
   await assert.rejects(runHistoricalWorkerOnce(lostLease.deps), /LEASE_RENEWAL/)
   assert.equal(fallbackCalls, 0)
   assert.ok(!lostLease.calls.includes('save'))
+})
+
+test('diagnostico da falha Groq registra metadados sanitizados sem mensagem ou prompt', async () => {
+  const fallback = harness({
+    model: { async generate() {
+      throw new GeminiGenerationError('indisponivel', {
+        requestedModel: 'test', effectiveModel: 'test', attempts: 1, httpStatus: 503,
+      })
+    } },
+    fallbackModel: { async generate() {
+      throw new GroqGenerationError('falha contendo texto sensivel que nao deve ser registrado', {
+        model: 'openai/gpt-oss-120b', httpStatus: 429, retryable: true,
+      })
+    } },
+  })
+  const original = console.error
+  const entries: string[] = []
+  console.error = (...args: unknown[]) => { entries.push(String(args[0])) }
+  try {
+    await assert.rejects(runHistoricalWorkerOnce(fallback.deps), /GROQ_EXTRACTION/)
+  } finally {
+    console.error = original
+  }
+  const diagnostic = entries.map((entry) => JSON.parse(entry)).find((entry) =>
+    entry.event === 'BANCA_DNA_WORKER_FAILURE_DIAGNOSTIC')
+  assert.ok(diagnostic)
+  assert.equal(diagnostic.stage, 'GROQ_EXTRACTION')
+  assert.equal(diagnostic.error_name, 'GroqGenerationError')
+  assert.equal(diagnostic.model, 'openai/gpt-oss-120b')
+  assert.equal(diagnostic.http_status, 429)
+  assert.equal(diagnostic.retryable, true)
+  assert.equal(JSON.stringify(diagnostic).includes('texto sensivel'), false)
+  assert.ok(!fallback.calls.includes('save') && !fallback.calls.includes('finish'))
 })
