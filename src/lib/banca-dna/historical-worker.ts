@@ -127,7 +127,11 @@ function logHistoricalWorkerFailure(stage: string, error: unknown) {
     'BANCA_DNA_UNVERIFIABLE_TRANSCRIPTION',
     'BANCA_DNA_WRONG_DOCUMENT_TYPE',
   ])
-  const code = cause instanceof Error && allowedCodes.has(cause.message) ? cause.message : undefined
+  const code = cause instanceof Error && allowedCodes.has(cause.message)
+    ? cause.message
+    : cause instanceof Error && cause.message === 'GROQ_API_KEY não configurada.'
+      ? 'GROQ_API_KEY_MISSING'
+      : undefined
   const details = cause && typeof cause === 'object' && 'details' in cause
     ? (cause as { details?: unknown }).details
     : undefined
