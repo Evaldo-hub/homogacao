@@ -1,0 +1,33 @@
+PACOTE LOCAL DE INTEGRAÇÃO: DNA DAS BANCAS
+
+Origem: workspace C:\appconcurso-dna, branch feature/dna-bancas.
+O pacote contém o estado local dos arquivos selecionados, inclusive alterações
+ainda não commitadas. Não é uma aplicação independente nem um deploy.
+
+Inclui código, telas e scripts do DNA, testes, migrações DNA, arquivos
+compartilhados identificados por imports, fixture sintética de PDF, manifesto
+de dependências e o layout/documentação associados. A fixture PDF é um arquivo
+de teste do projeto; não é a prova histórica. As versões e hashes SHA-256 dos
+arquivos incluídos constam em MANIFESTO.json dentro do pacote.
+
+Os arquivos compartilhados (inclusive autenticação, RAG/PDF, layout, README,
+package.json e package-lock.json) podem diferir do projeto de destino.
+Compare-os e integre as alterações antes de substituir qualquer arquivo.
+Uma cópia direta pode sobrescrever comportamento ou dependências existentes.
+As telas pressupõem a estrutura, autenticação e componentes do projeto de
+origem; o destino pode exigir adaptação adicional.
+
+Não inclui .env, chaves, credenciais, PDFs de provas reais, node_modules,
+resultados de banco, dados pessoais, metadados da CLI Supabase ou a pasta agents.
+Não inclui histórico Git. Uma varredura de padrões conhecidos foi executada,
+mas não constitui garantia absoluta de ausência de dados sensíveis.
+
+Antes de qualquer aplicação de SQL, confira o projeto, backup e histórico.
+As migrações DNA 1 a 7 constavam no histórico de homologação anteriormente;
+a v2 foi aplicada manualmente, mas não consta no histórico da CLI. Não
+reaplique migrações, não execute db push nem migration repair sem reconciliação.
+
+Após integrar ao projeto apropriado e disponibilizar suas dependências,
+execute os testes DNA e RAG, lint, typecheck e build. A homologação integral
+da extração permanece pendente; não use os dados em produção nem integre ao
+RAG apenas porque os arquivos foram copiados.

@@ -1,0 +1,347 @@
+{
+  "origem_branch": "feature/dna-bancas",
+  "escopo": "integracao DNA e dependencias diretas",
+  "total_arquivos": 68,
+  "arquivos": [
+    {
+      "caminho": "README.md",
+      "bytes": 19280,
+      "sha256": "7019b82bbb7b66aacef1a06730ffc21a3c361362beb17962eab2e848537fb571"
+    },
+    {
+      "caminho": "package-lock.json",
+      "bytes": 207680,
+      "sha256": "0d10bbf134685fc4f32c7af9e3fa21146ed0bcd0b9cecb2adf6d5db63185fe93"
+    },
+    {
+      "caminho": "package.json",
+      "bytes": 1166,
+      "sha256": "760171ecd1dbc8cbc68f73a3e65c348a8e11703c487ca30c7d6cb2d4f18affa0"
+    },
+    {
+      "caminho": "scripts/analyze-historical-question.ts",
+      "bytes": 1328,
+      "sha256": "1c227fdcf786daae8d55b0313373e2ca18afc3af5df8b5aa00ec4712226aed7b"
+    },
+    {
+      "caminho": "scripts/consolidate-banca-dna.ts",
+      "bytes": 679,
+      "sha256": "38bebfeb582391836c149b5915335bfb8a4b20e392976c25ad0329673799822f"
+    },
+    {
+      "caminho": "scripts/extract-historical-batch.ts",
+      "bytes": 1818,
+      "sha256": "4292d5a71b2ff8e1fb049563acabdc1e703266f0725a51d82b10c6434d1b0697"
+    },
+    {
+      "caminho": "scripts/provision-banca-dna-bucket.ts",
+      "bytes": 1206,
+      "sha256": "c929205a52e3d543a578dd1573f1c4c9e3bfd0edbd563fb846e603e30d4cfdc5"
+    },
+    {
+      "caminho": "scripts/run-banca-dna-worker.ts",
+      "bytes": 4017,
+      "sha256": "e69f47f597fe269488cb3927a032df9021e2dd0aa25ec5c918a9aa9b2c5241f7"
+    },
+    {
+      "caminho": "src/app/(dashboard)/admin/dna-bancas/actions.ts",
+      "bytes": 799,
+      "sha256": "331ec6dc11fae0f9320f65351a0b5237f4603e23bc4692435f18187ab8c787f5"
+    },
+    {
+      "caminho": "src/app/(dashboard)/admin/dna-bancas/page.tsx",
+      "bytes": 5808,
+      "sha256": "42c294096121a5d9a3a2164749361135ec55716f6851bdf0fbf817055f36879b"
+    },
+    {
+      "caminho": "src/app/(dashboard)/admin/dna-bancas/provas/actions.ts",
+      "bytes": 1794,
+      "sha256": "fe7228046278b667e34e18c5075ba718bceb2b778a0b0bfd0288d902962b6ab1"
+    },
+    {
+      "caminho": "src/app/(dashboard)/admin/dna-bancas/provas/documentos/[id]/route.ts",
+      "bytes": 1852,
+      "sha256": "8c2b5d37faeeb121e0050f22a12c4ec0499b9ff324cafea17c077275d2737066"
+    },
+    {
+      "caminho": "src/app/(dashboard)/admin/dna-bancas/provas/page.tsx",
+      "bytes": 6178,
+      "sha256": "2744c6fa5166710010a8e2239e6af099005e8e0f478465d740a75a82f45b6f2c"
+    },
+    {
+      "caminho": "src/app/(dashboard)/admin/layout.tsx",
+      "bytes": 1891,
+      "sha256": "ddd149b4d8b23b98c3509f00baaa27b781880e842fd46e7d98faf6272c9f07e2"
+    },
+    {
+      "caminho": "src/components/ui/button.tsx",
+      "bytes": 2166,
+      "sha256": "8fa7a5ef121c61b537c19c1a0b4e1bc98b820e9507a17a93f4b9ef4b7857c2ea"
+    },
+    {
+      "caminho": "src/components/ui/input.tsx",
+      "bytes": 828,
+      "sha256": "587dcd22137e09c182442b6160e0ca615b3ce4f856bd49152a47ddabf591803b"
+    },
+    {
+      "caminho": "src/lib/ai/gemini.ts",
+      "bytes": 9518,
+      "sha256": "120e15f59bc4d80199c765b4692ccb87cef320c422445be201e5a9411e9e45ac"
+    },
+    {
+      "caminho": "src/lib/ai/groq.ts",
+      "bytes": 4241,
+      "sha256": "fb991784dc4716b0d44305459d2b9b3d9b6558060888553b488a86faad106850"
+    },
+    {
+      "caminho": "src/lib/banca-dna/consolidate.test.ts",
+      "bytes": 4783,
+      "sha256": "1e08087cbcc7f4dd43f2a3267692cda4003c7eda9583f93b102ddfb9735ced94"
+    },
+    {
+      "caminho": "src/lib/banca-dna/consolidate.ts",
+      "bytes": 7835,
+      "sha256": "ba74b9d79f77e7846afe80ec741523c51abd10c60cdaaa9672dc42b45f887fad"
+    },
+    {
+      "caminho": "src/lib/banca-dna/extraction-persistence.test.ts",
+      "bytes": 2490,
+      "sha256": "97a94adbc0185db918c74dda220bba05ed9a1a10194fdfa53faecfaa571547c6"
+    },
+    {
+      "caminho": "src/lib/banca-dna/extraction-persistence.ts",
+      "bytes": 2240,
+      "sha256": "d53dbf8dab41ff1745a7a97cf824a70079a687153890979d515ece2e2c3ad168"
+    },
+    {
+      "caminho": "src/lib/banca-dna/historical-bucket.test.ts",
+      "bytes": 2264,
+      "sha256": "29bedcbed52f1d876239bc0e7142c50c7dc41e2fa585bd668109ee479b37a186"
+    },
+    {
+      "caminho": "src/lib/banca-dna/historical-bucket.ts",
+      "bytes": 1814,
+      "sha256": "58fa90cc3e496f8e2e4205a15645cb754e530606762fa6601b2db4365f6765a9"
+    },
+    {
+      "caminho": "src/lib/banca-dna/historical-documents.ts",
+      "bytes": 1965,
+      "sha256": "55ae7e7e1fa40f3eedd14da62eb3d3ff75c9d4da647c3c33841bda5de52cee7a"
+    },
+    {
+      "caminho": "src/lib/banca-dna/historical-extraction.test.ts",
+      "bytes": 10124,
+      "sha256": "6814d2ef33e4943f14c7f23446d42fc623f07dc9e57ee56a44316b5470fa3da0"
+    },
+    {
+      "caminho": "src/lib/banca-dna/historical-extraction.ts",
+      "bytes": 9383,
+      "sha256": "4e789aaa596577e2ed874f1f11fa8efe57757532265591b0e3dba239606bd3d3"
+    },
+    {
+      "caminho": "src/lib/banca-dna/historical-gemini.ts",
+      "bytes": 526,
+      "sha256": "fe9973428ad6d2dc301c1e41ec17557156a9e35126c83575952e00d72f5ea3b8"
+    },
+    {
+      "caminho": "src/lib/banca-dna/historical-import-server.ts",
+      "bytes": 2191,
+      "sha256": "e1ca0241800a1d6f4da955ea1d308b2f9a013a9697d1250503afff03734e8514"
+    },
+    {
+      "caminho": "src/lib/banca-dna/historical-import.test.ts",
+      "bytes": 6316,
+      "sha256": "0e5f16b7b2b77c9a921bd48f8e73d398101a4ed91daa2db9c646b6bb8ad6bf79"
+    },
+    {
+      "caminho": "src/lib/banca-dna/historical-import.ts",
+      "bytes": 2696,
+      "sha256": "fc790548c584546be7ea42999f4ceee50e9899f284a0027d7e21670c897b0e59"
+    },
+    {
+      "caminho": "src/lib/banca-dna/historical-pdf.ts",
+      "bytes": 1871,
+      "sha256": "26bb0fd9fce8e066ce74aad6efc1dc24427266b983fd6a3367d7a2b6773186fa"
+    },
+    {
+      "caminho": "src/lib/banca-dna/historical-provider.ts",
+      "bytes": 416,
+      "sha256": "53b322e585a5c73783b01c43d2af4b669bf238532a58491ebf6113d9405a9057"
+    },
+    {
+      "caminho": "src/lib/banca-dna/historical-worker.test.ts",
+      "bytes": 11372,
+      "sha256": "68f51db3d075d8ada8c21e13f3b73ec5bac17b32fd96e7ff5c1bb105c3d28f0e"
+    },
+    {
+      "caminho": "src/lib/banca-dna/historical-worker.ts",
+      "bytes": 6489,
+      "sha256": "639a61688ed51bb1bc66f44d35b8451eac912f93e046439fe8a172acfa3b5c6f"
+    },
+    {
+      "caminho": "src/lib/banca-dna/profile-server.ts",
+      "bytes": 2369,
+      "sha256": "6903b6533862b9b56e3e6ec9b85dd04f69a56a9f2296e3e449bb2859c2a67601"
+    },
+    {
+      "caminho": "src/lib/banca-dna/profile-service.test.ts",
+      "bytes": 6160,
+      "sha256": "a167bd804ba3fda8d855f6020b2289165408f0f245c345fae82d843b2cf7b85c"
+    },
+    {
+      "caminho": "src/lib/banca-dna/profile-service.ts",
+      "bytes": 9749,
+      "sha256": "87f27204c33244f0d2263b620efb5a408a236dffd3f8d2d2bcff618ec3924444"
+    },
+    {
+      "caminho": "src/lib/env.ts",
+      "bytes": 681,
+      "sha256": "6675fa4915254902138f3e9fb9a3550ab80ca78f1ab4989b390b839f88d492d9"
+    },
+    {
+      "caminho": "src/lib/rag/extract-text.ts",
+      "bytes": 1643,
+      "sha256": "7db7b49bf98f0f27dc4b2fc0a3bce102244c8ea835dbb9034815e4161bba1c4b"
+    },
+    {
+      "caminho": "src/lib/rag/fixtures/minimal-text.pdf",
+      "bytes": 526,
+      "sha256": "a5900c5a5e056308a5afc97e472691006df3f48d960c17e9e8e860b01184b000"
+    },
+    {
+      "caminho": "src/lib/rag/pdf-extractor.ts",
+      "bytes": 3462,
+      "sha256": "dd3836d6539820c6dc2e867c4ae5301dc027eed593d84d5ced4e3d78262bd4e2"
+    },
+    {
+      "caminho": "src/lib/rag/types.ts",
+      "bytes": 3768,
+      "sha256": "faad4e243d25d00af3c0fbe3fae2341a6e30931a70ad463d9bd8a38e72429933"
+    },
+    {
+      "caminho": "src/lib/supabase/admin-core.ts",
+      "bytes": 643,
+      "sha256": "1d4ec6594a5005a50d62feff7ef4b65e8e8fcd79590559239485f4474439ec50"
+    },
+    {
+      "caminho": "src/lib/supabase/admin.ts",
+      "bytes": 74,
+      "sha256": "fdea3541cd9882120266cbf624ef6336412c52b7c8033b95ecb6f04232c7328f"
+    },
+    {
+      "caminho": "src/lib/supabase/require-admin.ts",
+      "bytes": 505,
+      "sha256": "5bba5a524f3735f4daf931677180b234e17e32eea1f560cb114e6bcfd34cdb55"
+    },
+    {
+      "caminho": "src/lib/supabase/server.ts",
+      "bytes": 799,
+      "sha256": "9c74d04b8f582547b3ea52142c415aabc12fdbe1d05938a587c58e1f5f697471"
+    },
+    {
+      "caminho": "src/lib/utils.ts",
+      "bytes": 172,
+      "sha256": "74a147991a119f1c4cdc25a4d9b22713632fa32eb136e55ab6939b006d71b9d6"
+    },
+    {
+      "caminho": "supabase/migrations/20261219010001_banca_dna.sql",
+      "bytes": 5804,
+      "sha256": "c374e1be872dd17ca2f9a16ce41b67478764765dd7959161d36861a0b57b3877"
+    },
+    {
+      "caminho": "supabase/migrations/20261219010002_banca_dna_review.sql",
+      "bytes": 7493,
+      "sha256": "4c707ceff562d6611ff94cc4a33fea4934c1982e40f45201b3cd8bce210a00d7"
+    },
+    {
+      "caminho": "supabase/migrations/20261219010003_banca_dna_queue.sql",
+      "bytes": 8105,
+      "sha256": "e5436993e912b7c046dc740b6879b82fb418de21c88ceb8089b03bbc67a31afe"
+    },
+    {
+      "caminho": "supabase/migrations/20261219010004_banca_dna_extraction_storage.sql",
+      "bytes": 10920,
+      "sha256": "72313540dd9b6321ca708f9a45a1cfe299def66dfdb79b2cfb781bc8fe4793aa"
+    },
+    {
+      "caminho": "supabase/migrations/20261219010005_banca_dna_lease.sql",
+      "bytes": 2610,
+      "sha256": "776f4856d642647d6ed737f6a92965d92bcad9db03971317e408834f41c21d97"
+    },
+    {
+      "caminho": "supabase/migrations/20261219010006_banca_dna_upload.sql",
+      "bytes": 5843,
+      "sha256": "09f4524ee17bf76c557f53a1585a69d11c24f31d50f0796551d5ff1c446beaed"
+    },
+    {
+      "caminho": "supabase/migrations/20261219010007_banca_dna_extracao_nao_vazia.sql",
+      "bytes": 740,
+      "sha256": "11c6002089dffb5234fa7fc56ff4035b62f75905e4760135e2c51f62a541068d"
+    },
+    {
+      "caminho": "supabase/migrations/20261219010008_banca_dna_prompt_v2.sql",
+      "bytes": 1891,
+      "sha256": "4c4f527254cd72fa22e7037674aaae3401108fd021490f61acecd51d3e502d5f"
+    },
+    {
+      "caminho": "supabase/reconciliacao-migracoes-dna.md",
+      "bytes": 4537,
+      "sha256": "744253b84b06372bb40945ec3aa5c2214474177277c99adb84db444588757f91"
+    },
+    {
+      "caminho": "supabase/tests/banca_dna_concurrency.test.ts",
+      "bytes": 3656,
+      "sha256": "3830ec843cafeed7715c6456df8d1185c11c49651fbd23db484c2aa8252f0ecb"
+    },
+    {
+      "caminho": "supabase/tests/banca_dna_extracao_nao_vazia.sql",
+      "bytes": 3805,
+      "sha256": "2dd40dfd660c2a712f30251e102ebd50ad30af9d37ba9096b2891dc73d89b09b"
+    },
+    {
+      "caminho": "supabase/tests/banca_dna_extraction_storage.sql",
+      "bytes": 5994,
+      "sha256": "b1481ef5331d58c63ee419d0150245494088c52e793c48c7655d8e69fd07070d"
+    },
+    {
+      "caminho": "supabase/tests/banca_dna_lease.sql",
+      "bytes": 2380,
+      "sha256": "7c8dc712987e75ed18ba7f78a5f4a608691bff40046d33d9f85e36b3576d1393"
+    },
+    {
+      "caminho": "supabase/tests/banca_dna_privilegios.sql",
+      "bytes": 1459,
+      "sha256": "a616da473cc50480d9d8b467a6b3752bf1825cc9fc25d26b14745cc547035c17"
+    },
+    {
+      "caminho": "supabase/tests/banca_dna_prompt_v2.sql",
+      "bytes": 3674,
+      "sha256": "09649b841494bb3e9a9816e31a60ee04c98f207c9abf4597168f23ae65678868"
+    },
+    {
+      "caminho": "supabase/tests/banca_dna_queue.sql",
+      "bytes": 4482,
+      "sha256": "351d16b4ac3191e27ed80254d8188617ab4ce8c48e7cb053909b33857268bfc0"
+    },
+    {
+      "caminho": "supabase/tests/banca_dna_queue_concurrency.test.ts",
+      "bytes": 3000,
+      "sha256": "98e31077f5cd4ebe492a592a79e3440a65754ab3e1b63e61bfa8f40d54cfbaaa"
+    },
+    {
+      "caminho": "supabase/tests/banca_dna_review.sql",
+      "bytes": 4541,
+      "sha256": "f05572385c891891fdbddb9112f846e3c21c6cc6f4fb5758488a06798b171210"
+    },
+    {
+      "caminho": "supabase/tests/banca_dna_upload.sql",
+      "bytes": 3890,
+      "sha256": "b8214c96f81033f9e3b015656971d984491745fbd54e0d14849e6b6f267d7f96"
+    },
+    {
+      "caminho": "tsconfig.json",
+      "bytes": 726,
+      "sha256": "2656a7710e6a1b234535b4aa1980029943ef40de77762b8dfd000f4de77086a3"
+    }
+  ]
+}
